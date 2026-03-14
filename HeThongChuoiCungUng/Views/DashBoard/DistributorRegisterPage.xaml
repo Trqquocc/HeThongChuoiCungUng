@@ -1,0 +1,331 @@
+﻿<Page x:Class="HeThongChuoiCungUng.Views.DistributorRegisterPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Đăng Ký Nhà Phân Phối">
+
+    <Page.Resources>
+        <LinearGradientBrush x:Key="BackgroundGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0"/>
+            <GradientStop Color="#764ba2" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="DistributorGradient" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#667eea" Offset="0"/>
+            <GradientStop Color="#764ba2" Offset="1"/>
+        </LinearGradientBrush>
+
+        <Style x:Key="PlaceholderTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Grid>
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8">
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                            VerticalAlignment="Center"
+                                            Padding="{TemplateBinding Padding}"/>
+                            </Border>
+                            <TextBlock x:Name="PlaceholderText"
+                                     Text="{TemplateBinding Tag}"
+                                     Foreground="#95a5a6"
+                                     FontStyle="Italic"
+                                     Margin="15,0"
+                                     VerticalAlignment="Center"
+                                     Visibility="Collapsed"
+                                     IsHitTestVisible="False"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter TargetName="PlaceholderText" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="PlaceholderText" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PlaceholderPasswordBoxStyle" TargetType="PasswordBox">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Grid>
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="8">
+                                <ScrollViewer x:Name="PART_ContentHost"
+                                            VerticalAlignment="Center"
+                                            Padding="{TemplateBinding Padding}"/>
+                            </Border>
+                            <TextBlock x:Name="PlaceholderText"
+                                     Text="{TemplateBinding Tag}"
+                                     Foreground="#95a5a6"
+                                     FontStyle="Italic"
+                                     Margin="15,0"
+                                     VerticalAlignment="Center"
+                                     Visibility="Visible"
+                                     IsHitTestVisible="False"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="PlaceholderText" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <StaticResource ResourceKey="BackgroundGradient"/>
+        </Grid.Background>
+
+        <Canvas>
+            <Ellipse Fill="#FFFFFF" Width="200" Height="200" Opacity="0.1" 
+                     Canvas.Left="-100" Canvas.Top="-100"/>
+            <Ellipse Fill="#FFFFFF" Width="300" Height="300" Opacity="0.05" 
+                     Canvas.Right="-150" Canvas.Bottom="-150"/>
+        </Canvas>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,30,0,20" HorizontalAlignment="Center">
+                    <TextBlock Text="🚛" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                    <TextBlock Text="ĐĂNG KÝ TÀI KHOẢN" 
+                              FontSize="32" 
+                              FontWeight="ExtraBold" 
+                              Foreground="White"
+                              HorizontalAlignment="Center"/>
+                    <TextBlock Text="NHÀ PHÂN PHỐI" 
+                              FontSize="28" 
+                              FontWeight="Bold" 
+                              Foreground="White"
+                              HorizontalAlignment="Center"
+                              Opacity="0.9"
+                              Margin="0,5,0,15"/>
+                    <Rectangle Height="3" Width="150" Fill="White" Opacity="0.7" 
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+
+                <Border Grid.Row="1" 
+                        Background="White" 
+                        CornerRadius="25"
+                        Margin="50,0,50,50"
+                        Padding="50"
+                        MaxWidth="600">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="30" ShadowDepth="10" Opacity="0.3" Color="#667eea"/>
+                    </Border.Effect>
+
+                    <StackPanel>
+                        <TextBlock Text="THÔNG TIN CÁ NHÂN" 
+                                  FontSize="18" 
+                                  FontWeight="Bold"
+                                  Foreground="#2D3748"
+                                  Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Họ và tên" FontSize="13" FontWeight="SemiBold" Foreground="#4A5568" Margin="0,0,0,8"/>
+                        <Border BorderThickness="2" BorderBrush="#E2E8F0" CornerRadius="8" Margin="0,0,0,15">
+                            <TextBox x:Name="FullNameTextBox" 
+                                    Height="45" 
+                                    Padding="15,0"
+                                    FontSize="14"
+                                    BorderThickness="0"
+                                    Background="White"
+                                    TextChanged="FullNameTextBox_TextChanged"
+                                    Tag="Nhập họ và tên đầy đủ"
+                                    Style="{StaticResource PlaceholderTextBoxStyle}"/>
+                        </Border>
+
+                        <TextBlock Text="Tên đăng nhập" FontSize="13" FontWeight="SemiBold" Foreground="#4A5568" Margin="0,0,0,8"/>
+                        <Border BorderThickness="2" BorderBrush="#E2E8F0" CornerRadius="8" Margin="0,0,0,15">
+                            <TextBox x:Name="UsernameTextBox" 
+                                    Height="45" 
+                                    Padding="15,0"
+                                    FontSize="14"
+                                    BorderThickness="0"
+                                    Background="White"
+                                    TextChanged="UsernameTextBox_TextChanged"
+                                    Tag="Nhập tên đăng nhập"
+                                    Style="{StaticResource PlaceholderTextBoxStyle}"/>
+                        </Border>
+
+                        <TextBlock Text="Email" FontSize="13" FontWeight="SemiBold" Foreground="#4A5568" Margin="0,0,0,8"/>
+                        <Border BorderThickness="2" BorderBrush="#E2E8F0" CornerRadius="8" Margin="0,0,0,15">
+                            <TextBox x:Name="EmailTextBox" 
+                                    Height="45" 
+                                    Padding="15,0"
+                                    FontSize="14"
+                                    BorderThickness="0"
+                                    Background="White"
+                                    TextChanged="EmailTextBox_TextChanged"
+                                    Tag="Nhập địa chỉ email"
+                                    Style="{StaticResource PlaceholderTextBoxStyle}"/>
+                        </Border>
+
+                        <TextBlock Text="Mật khẩu" FontSize="13" FontWeight="SemiBold" Foreground="#4A5568" Margin="0,0,0,8"/>
+                        <Border BorderThickness="2" BorderBrush="#E2E8F0" CornerRadius="8" Margin="0,0,0,15">
+                            <PasswordBox x:Name="PasswordBox" 
+                                        Height="45" 
+                                        Padding="15,0"
+                                        FontSize="14"
+                                        BorderThickness="0"
+                                        Background="White"
+                                        PasswordChanged="PasswordBox_PasswordChanged"
+                                        Tag="Nhập mật khẩu"
+                                        Style="{StaticResource PlaceholderPasswordBoxStyle}"/>
+                        </Border>
+
+                        <TextBlock Text="Xác nhận mật khẩu" FontSize="13" FontWeight="SemiBold" Foreground="#4A5568" Margin="0,0,0,8"/>
+                        <Border BorderThickness="2" BorderBrush="#E2E8F0" CornerRadius="8" Margin="0,0,0,25">
+                            <PasswordBox x:Name="ConfirmPasswordBox" 
+                                        Height="45" 
+                                        Padding="15,0"
+                                        FontSize="14"
+                                        BorderThickness="0"
+                                        Background="White"
+                                        PasswordChanged="ConfirmPasswordBox_PasswordChanged"
+                                        Tag="Nhập lại mật khẩu"
+                                        Style="{StaticResource PlaceholderPasswordBoxStyle}"/>
+                        </Border>
+
+                        <TextBlock Text="THÔNG TIN CÔNG TY" 
+                                  FontSize="18" 
+                                  FontWeight="Bold"
+                                  Foreground="#2D3748"
+                                  Margin="0,10,0,20"/>
+
+                        <TextBlock Text="Tên công ty" FontSize="13" FontWeight="SemiBold" Foreground="#4A5568" Margin="0,0,0,8"/>
+                        <Border BorderThickness="2" BorderBrush="#E2E8F0" CornerRadius="8" Margin="0,0,0,15">
+                            <TextBox x:Name="CompanyNameTextBox" 
+                                    Height="45" 
+                                    Padding="15,0"
+                                    FontSize="14"
+                                    BorderThickness="0"
+                                    Background="White"
+                                    TextChanged="CompanyNameTextBox_TextChanged"
+                                    Tag="Nhập tên công ty"
+                                    Style="{StaticResource PlaceholderTextBoxStyle}"/>
+                        </Border>
+
+                        <TextBlock Text="Địa chỉ công ty" FontSize="13" FontWeight="SemiBold" Foreground="#4A5568" Margin="0,0,0,8"/>
+                        <Border BorderThickness="2" BorderBrush="#E2E8F0" CornerRadius="8" Margin="0,0,0,15">
+                            <TextBox x:Name="AddressTextBox" 
+                                    Height="45" 
+                                    Padding="15,0"
+                                    FontSize="14"
+                                    BorderThickness="0"
+                                    Background="White"
+                                    TextChanged="AddressTextBox_TextChanged"
+                                    Tag="Nhập địa chỉ công ty"
+                                    Style="{StaticResource PlaceholderTextBoxStyle}"/>
+                        </Border>
+
+                        <TextBlock Text="Khu vực hoạt động" FontSize="13" FontWeight="SemiBold" Foreground="#4A5568" Margin="0,0,0,8"/>
+                        <Border BorderThickness="2" BorderBrush="#E2E8F0" CornerRadius="8" Margin="0,0,0,15">
+                            <TextBox x:Name="OperatingAreaTextBox" 
+                                    Height="45" 
+                                    Padding="15,0"
+                                    FontSize="14"
+                                    BorderThickness="0"
+                                    Background="White"
+                                    TextChanged="OperatingAreaTextBox_TextChanged"
+                                    Tag="Nhập khu vực hoạt động (ví dụ: Miền Bắc, Miền Nam)"
+                                    Style="{StaticResource PlaceholderTextBoxStyle}"/>
+                        </Border>
+
+                        <TextBlock Text="Số điện thoại" FontSize="13" FontWeight="SemiBold" Foreground="#4A5568" Margin="0,0,0,8"/>
+                        <Border BorderThickness="2" BorderBrush="#E2E8F0" CornerRadius="8" Margin="0,0,0,15">
+                            <TextBox x:Name="PhoneTextBox" 
+                                    Height="45" 
+                                    Padding="15,0"
+                                    FontSize="14"
+                                    BorderThickness="0"
+                                    Background="White"
+                                    TextChanged="PhoneTextBox_TextChanged"
+                                    Tag="Nhập số điện thoại liên lạc"
+                                    Style="{StaticResource PlaceholderTextBoxStyle}"/>
+                        </Border>
+
+                        <TextBlock Text="Số phương tiện vận chuyển" FontSize="13" FontWeight="SemiBold" Foreground="#4A5568" Margin="0,0,0,8"/>
+                        <Border BorderThickness="2" BorderBrush="#E2E8F0" CornerRadius="8" Margin="0,0,0,25">
+                            <TextBox x:Name="VehicleCountTextBox" 
+                                    Height="45" 
+                                    Padding="15,0"
+                                    FontSize="14"
+                                    BorderThickness="0"
+                                    Background="White"
+                                    TextChanged="VehicleCountTextBox_TextChanged"
+                                    Tag="Nhập số lượng phương tiện (chỉ số)"
+                                    Style="{StaticResource PlaceholderTextBoxStyle}"/>
+                        </Border>
+
+                        <CheckBox x:Name="TermsCheckBox" 
+                                 Content="Tôi đồng ý với điều khoản sử dụng và chính sách bảo mật"
+                                 Margin="0,0,0,25"
+                                 FontSize="13"
+                                 Foreground="#4A5568"
+                                 Checked="TermsCheckBox_Changed"
+                                 Unchecked="TermsCheckBox_Changed"/>
+
+                        <Button x:Name="RegisterButton"
+                               Content="ĐĂNG KÝ NGAY" 
+                               Background="{StaticResource DistributorGradient}"
+                               Foreground="White"
+                               FontSize="15"
+                               FontWeight="Bold"
+                               Height="50"
+                               BorderThickness="0"
+                               Click="RegisterButton_Click"
+                               Cursor="Hand"
+                               IsEnabled="False">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border"
+                                                        Background="{TemplateBinding Background}"
+                                                        CornerRadius="25"
+                                                        BorderThickness="0">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter Property="Background" Value="#BDC3C7"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <TextBlock Margin="0,20,0,0" HorizontalAlignment="Center" FontSize="13" Foreground="#4A5568">
+                            <Run Text="Đã có tài khoản?"/>
+                            <Hyperlink Click="LoginLink_Click">
+                                <Run Text="Đăng nhập ngay" Foreground="#667eea"/>
+                            </Hyperlink>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>

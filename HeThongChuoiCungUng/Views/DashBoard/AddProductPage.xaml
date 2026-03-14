@@ -1,0 +1,417 @@
+﻿<Page x:Class="HeThongChuoiCungUng.Views.DashBoard.AddProductPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:HeThongChuoiCungUng.Views.DashBoard"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Thêm Sản Phẩm Mới">
+
+    <Page.Resources>
+        <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#56ab2f" Offset="0"/>
+            <GradientStop Color="#a8e6cf" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="SecondaryGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0"/>
+            <GradientStop Color="#764ba2" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="WarningGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#f093fb" Offset="0"/>
+            <GradientStop Color="#f5576c" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BackgroundGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#f8fafc" Offset="0"/>
+            <GradientStop Color="#e2e8f0" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#134e5e" Offset="0"/>
+            <GradientStop Color="#71b280" Offset="1"/>
+        </LinearGradientBrush>
+
+        <SolidColorBrush x:Key="LightPrimaryBrush" Color="#196363F1"/>
+        <SolidColorBrush x:Key="LightSuccessBrush" Color="#1922C55E"/>
+        <SolidColorBrush x:Key="LightCardBrush" Color="#CCF8FAFC"/>
+        <SolidColorBrush x:Key="WhiteTransparentBrush" Color="#33FFFFFF"/>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="25"/>
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="25" ShadowDepth="8" Opacity="0.15" Color="#667eea"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="MouseEnter">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                             To="1.02" Duration="0:0:0.2"/>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                             To="1.02" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+                <EventTrigger RoutedEvent="MouseLeave">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                             To="1.0" Duration="0:0:0.2"/>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                             To="1.0" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                                <Setter TargetName="border" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="1.02" ScaleY="1.02"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TextBoxStyle" TargetType="TextBox">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,8"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="2"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource PrimaryGradient}"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="10" ShadowDepth="0" Opacity="0.3" Color="#56ab2f"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ComboBox Style -->
+        <Style x:Key="ComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,8"/>
+            <Setter Property="Background" Value="#F8FAFC"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <Grid>
+                                <ToggleButton x:Name="ToggleButton" 
+                                              Background="Transparent" 
+                                              BorderThickness="0" 
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <ContentPresenter x:Name="ContentSite" 
+                                                 IsHitTestVisible="False" 
+                                                 Content="{TemplateBinding SelectionBoxItem}"
+                                                 ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                 Margin="{TemplateBinding Padding}"
+                                                 VerticalAlignment="Center"
+                                                 HorizontalAlignment="Left"/>
+                                <Popup x:Name="PART_Popup" 
+                                       IsOpen="{TemplateBinding IsDropDownOpen}" 
+                                       Placement="Bottom">
+                                    <Border Background="White" 
+                                            BorderBrush="#E2E8F0" 
+                                            BorderThickness="1" 
+                                            CornerRadius="8" 
+                                            MaxHeight="200">
+                                        <ScrollViewer>
+                                            <ItemsPresenter/>
+                                        </ScrollViewer>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="border" Property="BorderBrush" Value="{StaticResource PrimaryGradient}"/>
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="10" ShadowDepth="0" Opacity="0.3" Color="#56ab2f"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Storyboard x:Key="FloatingAnimation" RepeatBehavior="Forever">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)">
+                <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="0:0:3" Value="-8"/>
+                <EasingDoubleKeyFrame KeyTime="0:0:6" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.Background>
+            <StaticResource ResourceKey="BackgroundGradient"/>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Canvas Grid.RowSpan="2" IsHitTestVisible="False">
+            <Ellipse Fill="#FFFFFF" Width="400" Height="400" Opacity="0.05" 
+                     Canvas.Left="-200" Canvas.Top="-200"/>
+            <Ellipse Fill="#FFFFFF" Width="300" Height="300" Opacity="0.08" 
+                     Canvas.Right="-150" Canvas.Bottom="-100"/>
+            <Ellipse Fill="#56ab2f" Width="100" Height="100" Opacity="0.1" 
+                     Canvas.Right="200" Canvas.Top="100"/>
+        </Canvas>
+
+        <Border Grid.Row="0" Background="{StaticResource HeaderGradient}" Padding="30,20">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.2"/>
+            </Border.Effect>
+            <StackPanel Orientation="Horizontal" RenderTransformOrigin="0.5,0.5">
+                <StackPanel.RenderTransform>
+                    <TranslateTransform Y="0"/>
+                </StackPanel.RenderTransform>
+                <StackPanel.Triggers>
+                    <EventTrigger RoutedEvent="Loaded">
+                        <BeginStoryboard Storyboard="{StaticResource FloatingAnimation}"/>
+                    </EventTrigger>
+                </StackPanel.Triggers>
+                <TextBlock Text="➕ THÊM SẢN PHẨM MỚI" 
+                          Foreground="White" 
+                          FontSize="18" 
+                          FontWeight="Bold"
+                          Opacity="0.9"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="25">
+            <Border Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <Border Background="{StaticResource PrimaryGradient}" 
+                                Width="40" Height="40" CornerRadius="20" Margin="0,0,12,0">
+                            <TextBlock Text="📦" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="THÔNG TIN SẢN PHẨM" 
+                                  FontSize="16" 
+                                  FontWeight="Bold" 
+                                  Foreground="#1e293b" 
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                            <TextBlock Text="Tên sản phẩm *" 
+                                      FontSize="12" 
+                                      Foreground="#64748B" 
+                                      FontWeight="SemiBold"/>
+                            <TextBox x:Name="txtProductName" 
+                                    Style="{StaticResource TextBoxStyle}"/>
+
+                            <TextBlock Text="Danh mục sản phẩm *" 
+                                      FontSize="12" 
+                                      Foreground="#64748B" 
+                                      FontWeight="SemiBold" 
+                                      Margin="0,10,0,0"/>
+                            <ComboBox x:Name="cbCategory" 
+                                     Style="{StaticResource ComboBoxStyle}" 
+                                     DisplayMemberPath="TenDanhMuc"/>
+
+                            <TextBlock Text="Giá tiền (VNĐ) *" 
+                                      FontSize="12" 
+                                      Foreground="#64748B" 
+                                      FontWeight="SemiBold" 
+                                      Margin="0,10,0,0"/>
+                            <TextBox x:Name="txtPrice" 
+                                    Style="{StaticResource TextBoxStyle}"/>
+
+                            <TextBlock Text="Đơn vị tính *" 
+                                      FontSize="12" 
+                                      Foreground="#64748B" 
+                                      FontWeight="SemiBold" 
+                                      Margin="0,10,0,0"/>
+                            <TextBox x:Name="txtUnit" 
+                                    Style="{StaticResource TextBoxStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="15,0,0,0">
+                            <TextBlock Text="Số lượng hiện có" 
+                                      FontSize="12" 
+                                      Foreground="#64748B" 
+                                      FontWeight="SemiBold"/>
+                            <TextBox x:Name="txtCurrentQuantity" 
+                                    Style="{StaticResource TextBoxStyle}"/>
+
+                            <TextBlock Text="Số lượng tối thiểu" 
+                                      FontSize="12" 
+                                      Foreground="#64748B" 
+                                      FontWeight="SemiBold" 
+                                      Margin="0,10,0,0"/>
+                            <TextBox x:Name="txtMinimumQuantity" 
+                                    Style="{StaticResource TextBoxStyle}"/>
+
+                            <TextBlock Text="Thời gian bảo quản (ngày)" 
+                                      FontSize="12" 
+                                      Foreground="#64748B" 
+                                      FontWeight="SemiBold" 
+                                      Margin="0,10,0,0"/>
+                            <TextBox x:Name="txtStorageTime" 
+                                    Style="{StaticResource TextBoxStyle}"/>
+
+                            <TextBlock Text="URL ảnh đại diện" 
+                                      FontSize="12" 
+                                      Foreground="#64748B" 
+                                      FontWeight="SemiBold" 
+                                      Margin="0,10,0,0"/>
+                            <TextBox x:Name="txtImageUrl" 
+                                    Style="{StaticResource TextBoxStyle}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Mô tả" 
+                              FontSize="12" 
+                              Foreground="#64748B" 
+                              FontWeight="SemiBold" 
+                              Margin="0,20,0,0"/>
+                    <TextBox x:Name="txtDescription" 
+                            Style="{StaticResource TextBoxStyle}" 
+                            AcceptsReturn="True" 
+                            Height="100"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,20,0,20">
+                        <Border Background="{StaticResource SecondaryGradient}" 
+                                Width="40" Height="40" CornerRadius="20" Margin="0,0,12,0">
+                            <TextBlock Text="🌱" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock Text="THÔNG TIN MÙA VỤ" 
+                                  FontSize="16" 
+                                  FontWeight="Bold" 
+                                  Foreground="#1e293b" 
+                                  VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                            <TextBlock Text="Tháng bắt đầu" 
+                                      FontSize="12" 
+                                      Foreground="#64748B" 
+                                      FontWeight="SemiBold"/>
+                            <ComboBox x:Name="cbStartMonth" 
+                                     Style="{StaticResource ComboBoxStyle}" 
+                                     ItemsSource="{Binding Months}"/>
+                        </StackPanel>
+
+                        <!-- End Month -->
+                        <StackPanel Grid.Column="1" Margin="15,0,0,0">
+                            <TextBlock Text="Tháng kết thúc" 
+                                      FontSize="12" 
+                                      Foreground="#64748B" 
+                                      FontWeight="SemiBold"/>
+                            <ComboBox x:Name="cbEndMonth" 
+                                     Style="{StaticResource ComboBoxStyle}" 
+                                     ItemsSource="{Binding Months}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Tỷ lệ giá tăng (%)" 
+                              FontSize="12" 
+                              Foreground="#64748B" 
+                              FontWeight="SemiBold" 
+                              Margin="0,20,0,0"/>
+                    <TextBox x:Name="txtPriceIncreaseRate" 
+                            Style="{StaticResource TextBoxStyle}"/>
+
+                    <StackPanel Orientation="Horizontal" 
+                               HorizontalAlignment="Right" 
+                               Margin="0,25,0,0">
+                        <Button Content="Hủy" 
+                               Style="{StaticResource ActionButton}" 
+                               Background="{StaticResource WarningGradient}" 
+                               Margin="0,0,15,0" 
+                               Click="Cancel_Click"/>
+                        <Button Content="Thêm sản phẩm" 
+                               Style="{StaticResource ActionButton}" 
+                               Click="AddProduct_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Page>

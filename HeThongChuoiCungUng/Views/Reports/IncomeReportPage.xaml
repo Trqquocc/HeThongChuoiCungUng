@@ -1,0 +1,89 @@
+﻿<Page x:Class="HeThongChuoiCungUng.Views.Reports.IncomeReportPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Báo Cáo Thu Nhập" Background="#F5F7FA">
+
+    <Page.Resources>
+        <SolidColorBrush x:Key="PrimaryBrush" Color="#3498DB"/>
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="10"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <TextBlock Text="BÁO CÁO THU NHẬP" FontSize="24" FontWeight="Bold"/>
+            <TextBlock x:Name="txtDistributorName" Text="Công ty vận chuyển" FontSize="16" Margin="0,5,0,20"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <UniformGrid Columns="3" Margin="0,0,0,20">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="THU NHẬP THÁNG NÀY" FontSize="12" Opacity="0.7"/>
+                            <TextBlock x:Name="txtMonthlyIncome" Text="0đ" FontSize="24" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                            <TextBlock x:Name="txtMonthlyOrders" Text="0 đơn" FontSize="14"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="THU NHẬP NĂM NAY" FontSize="12" Opacity="0.7"/>
+                            <TextBlock x:Name="txtYearlyIncome" Text="0đ" FontSize="24" FontWeight="Bold" Foreground="#27AE60"/>
+                            <TextBlock x:Name="txtYearlyOrders" Text="0 đơn" FontSize="14"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="TRUNG BÌNH/NGÀY" FontSize="12" Opacity="0.7"/>
+                            <TextBlock x:Name="txtAvgPerDay" Text="0đ" FontSize="24" FontWeight="Bold" Foreground="#F39C12"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="BIỂU ĐỒ THU NHẬP 6 THÁNG" FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+                        <ListView x:Name="lvMonthlyChart" BorderThickness="0">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F0F0F0" Padding="10" Margin="0,2" CornerRadius="5">
+                                        <TextBlock Text="{Binding DisplayText}"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="TOP 5 TUYẾN ĐƯỜNG THU NHẬP CAO" FontWeight="Bold" FontSize="16" Margin="0,0,0,10"/>
+                        <ListView x:Name="lvTopRoutes" BorderThickness="0">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F0F0F0" Padding="10" Margin="0,2" CornerRadius="5">
+                                        <TextBlock Text="{Binding DisplayText}" TextWrapping="Wrap"/>
+                                    </Border>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+                    <Button Content="Xuất báo cáo" Padding="15,8" Margin="5" Click="ExportReport_Click"/>
+                    <Button Content="Quay lại" Padding="15,8" Margin="5" Click="BackToDashboard_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

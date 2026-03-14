@@ -1,0 +1,86 @@
+﻿<Page x:Class="HeThongChuoiCungUng.Views.Products.ProductSearchPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Tìm Kiếm Sản Phẩm" Background="#F5F7FA">
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="White" CornerRadius="8" Padding="15" Margin="0,0,10,0">
+            <StackPanel>
+                <TextBlock Text="BỘ LỌC" FontWeight="Bold" FontSize="16" Margin="0,0,0,15"/>
+
+                <TextBlock Text="Tìm kiếm:" FontSize="12" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtSearch" Padding="8" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Danh mục:" FontSize="12" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cbCategory" Margin="0,0,0,10"/>
+
+                <CheckBox x:Name="chkPriceFilter" Content="Lọc theo giá" Margin="0,10,0,5"/>
+                <StackPanel IsEnabled="{Binding IsChecked, ElementName=chkPriceFilter}">
+                    <TextBox x:Name="txtMinPrice" Padding="5" Margin="0,2" Text="Giá tối thiểu"/>
+                    <TextBox x:Name="txtMaxPrice" Padding="5" Margin="0,2" Text="Giá tối đa"/>
+                </StackPanel>
+
+                <CheckBox x:Name="chkLocationFilter" Content="Lọc theo khu vực" Margin="0,10,0,5"/>
+                <TextBox x:Name="txtLocation" Padding="5" Margin="0,2" 
+                         IsEnabled="{Binding IsChecked, ElementName=chkLocationFilter}"/>
+
+                <Button Content="Tìm kiếm" Padding="10" Margin="0,15,0,5" Click="Search_Click"/>
+                <Button Content="Xóa bộ lọc" Padding="10" Margin="0,5" Click="ClearFilter_Click"/>
+            </StackPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+                <TextBlock x:Name="txtResultCount" Text="0 sản phẩm" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                <TextBlock Text="Sắp xếp:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <ComboBox x:Name="cbSort" Width="150" SelectionChanged="Search_Click">
+                    <ComboBoxItem Content="Tên A-Z" Tag="name" IsSelected="True"/>
+                    <ComboBoxItem Content="Giá thấp → cao" Tag="price_asc"/>
+                    <ComboBoxItem Content="Giá cao → thấp" Tag="price_desc"/>
+                    <ComboBoxItem Content="Số lượng nhiều nhất" Tag="quantity"/>
+                </ComboBox>
+                <Button Content="Quay lại" Padding="10,5" Margin="20,0,0,0" Click="BackToDashboard_Click"/>
+            </StackPanel>
+
+            <ListView x:Name="lvProducts" Grid.Row="1" BorderThickness="0" Background="Transparent">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White" CornerRadius="8" Padding="15" Margin="0,5">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{Binding ProductName}" FontWeight="Bold" FontSize="16"/>
+                                    <TextBlock Text="{Binding FarmerName}" FontSize="12" Opacity="0.7" Margin="0,2"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,5">
+                                        <TextBlock Text="{Binding DisplayPrice}" FontWeight="Bold" Foreground="#27AE60" Margin="0,0,15,0"/>
+                                        <TextBlock Text="{Binding DisplayQuantity}" FontSize="12"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Location}" FontSize="11" Opacity="0.6"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <Button Content="Chi tiết" Padding="10,5" Margin="0,2" Click="ViewProductDetail_Click"/>
+                                    <Button Content="Liên hệ" Padding="10,5" Margin="0,2" Click="ContactFarmer_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Grid>
+    </Grid>
+</Page>

@@ -1,0 +1,590 @@
+﻿<Page x:Class="HeThongChuoiCungUng.Views.DashBoard.FarmerDashboard"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:HeThongChuoiCungUng.Views.DashBoard"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="Dashboard Nông Dân">
+
+    <Page.Resources>
+        <!-- 🌈 Modern Gradients -->
+        <LinearGradientBrush x:Key="PrimaryGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#56ab2f" Offset="0"/>
+            <GradientStop Color="#a8e6cf" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="SecondaryGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#667eea" Offset="0"/>
+            <GradientStop Color="#764ba2" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="WarningGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#f093fb" Offset="0"/>
+            <GradientStop Color="#f5576c" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="DangerGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#ff9a9e" Offset="0"/>
+            <GradientStop Color="#fecfef" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="BackgroundGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#f8fafc" Offset="0"/>
+            <GradientStop Color="#e2e8f0" Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#134e5e" Offset="0"/>
+            <GradientStop Color="#71b280" Offset="1"/>
+        </LinearGradientBrush>
+
+        <!-- 🎨 Màu với Alpha Channel cho VS2017 -->
+        <SolidColorBrush x:Key="LightPrimaryBrush" Color="#196363F1"/>
+        <SolidColorBrush x:Key="LightSuccessBrush" Color="#1922C55E"/>
+        <SolidColorBrush x:Key="LightCardBrush" Color="#CCF8FAFC"/>
+        <SolidColorBrush x:Key="VeryLightPrimaryBrush" Color="#0D6366F1"/>
+        <SolidColorBrush x:Key="VeryLightSuccessBrush" Color="#0D22C55E"/>
+        <SolidColorBrush x:Key="WhiteTransparentBrush" Color="#33FFFFFF"/>
+
+        <!-- 🎨 Enhanced Card Style -->
+        <Style x:Key="StatsCard" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Padding" Value="25"/>
+            <Setter Property="Margin" Value="8"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="25" ShadowDepth="8" Opacity="0.15" Color="#667eea"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RenderTransform">
+                <Setter.Value>
+                    <ScaleTransform ScaleX="1" ScaleY="1"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+            <Style.Triggers>
+                <EventTrigger RoutedEvent="MouseEnter">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                           To="1.02" Duration="0:0:0.2"/>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                           To="1.02" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+                <EventTrigger RoutedEvent="MouseLeave">
+                    <BeginStoryboard>
+                        <Storyboard>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleX)" 
+                                           To="1.0" Duration="0:0:0.2"/>
+                            <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(ScaleTransform.ScaleY)" 
+                                           To="1.0" Duration="0:0:0.2"/>
+                        </Storyboard>
+                    </BeginStoryboard>
+                </EventTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- 📊 Enhanced Button Style -->
+        <Style x:Key="ActionButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="12">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                                <Setter TargetName="border" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="1.02" ScaleY="1.02"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Mini Button Style -->
+        <Style x:Key="OrderButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource PrimaryGradient}"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Floating Animation -->
+        <Storyboard x:Key="FloatingAnimation" RepeatBehavior="Forever">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TranslateTransform.Y)">
+                <EasingDoubleKeyFrame KeyTime="0:0:0" Value="0"/>
+                <EasingDoubleKeyFrame KeyTime="0:0:3" Value="-8"/>
+                <EasingDoubleKeyFrame KeyTime="0:0:6" Value="0"/>
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+
+        <!-- DataTemplate for Top Products -->
+        <DataTemplate x:Key="TopProductTemplate">
+            <Border Background="White" Padding="12" CornerRadius="10" Margin="0,4">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.05"/>
+                </Border.Effect>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Background="{StaticResource PrimaryGradient}" 
+                           Width="36" Height="36" CornerRadius="18"
+                           Margin="0,0,12,0">
+                        <TextBlock Text="🥬" FontSize="14" 
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" FontSize="13" 
+                                  FontWeight="SemiBold" Foreground="#1e293b"/>
+                        <TextBlock Text="{Binding Category}" FontSize="11" 
+                                  Foreground="#64748b" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Sales}" FontSize="13" 
+                                  FontWeight="Bold" Foreground="#22c55e"
+                                  HorizontalAlignment="Right"/>
+                        <TextBlock Text="đã bán" FontSize="10" 
+                                  Foreground="#94a3b8" HorizontalAlignment="Right"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+    </Page.Resources>
+
+    <!-- 🏠 Main Layout -->
+    <Grid>
+        <Grid.Background>
+            <StaticResource ResourceKey="BackgroundGradient"/>
+        </Grid.Background>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Decorative Background Elements -->
+        <Canvas Grid.RowSpan="2" IsHitTestVisible="False">
+            <Ellipse Fill="#FFFFFF" Width="400" Height="400" Opacity="0.05" 
+                     Canvas.Left="-200" Canvas.Top="-200"/>
+            <Ellipse Fill="#FFFFFF" Width="300" Height="300" Opacity="0.08" 
+                     Canvas.Right="-150" Canvas.Bottom="-100"/>
+            <Ellipse Fill="#56ab2f" Width="100" Height="100" Opacity="0.1" 
+                     Canvas.Right="200" Canvas.Top="100"/>
+        </Canvas>
+
+        <!-- 🚀 Enhanced Header Section -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderGradient}" Padding="30,20">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.2"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Welcome Message -->
+                <StackPanel Grid.Column="0">
+                    <StackPanel.RenderTransform>
+                        <TranslateTransform Y="0"/>
+                    </StackPanel.RenderTransform>
+                    <StackPanel.Triggers>
+                        <EventTrigger RoutedEvent="Loaded">
+                            <BeginStoryboard Storyboard="{StaticResource FloatingAnimation}"/>
+                        </EventTrigger>
+                    </StackPanel.Triggers>
+
+                    <TextBlock Text="🌱 CHÀO MỪNG TRỞ LẠI!" 
+                              Foreground="White" 
+                              FontSize="18" 
+                              FontWeight="Bold"
+                              Opacity="0.9"/>
+                    <TextBlock x:Name="txtWelcome" Text="Nguyễn Văn A - Nông trại Hữu cơ Xanh" 
+                              Foreground="White" 
+                              FontSize="16"
+                              FontWeight="Light"
+                              Opacity="0.8"
+                              Margin="0,8,0,0"/>
+                </StackPanel>
+
+                <!-- Enhanced Quick Stats -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Border Background="{StaticResource WhiteTransparentBrush}" Padding="15,8" CornerRadius="12" Margin="8,0">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+                        </Border.Effect>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🕒" FontSize="16" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="txtDateTime" Text="15/12/2024 10:30" 
+                                      Foreground="White" FontSize="13" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource WhiteTransparentBrush}" Padding="15,8" CornerRadius="12" Margin="8,0">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.1"/>
+                        </Border.Effect>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🌤️" FontSize="16" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="txtWeather" Text="Đà Nẵng, 25°C" 
+                                      Foreground="White" FontSize="13" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 📊 Enhanced Main Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="25">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- 📈 Enhanced Stats Cards -->
+                <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,25">
+                    <!-- Đơn hàng mới -->
+                    <Border Style="{StaticResource StatsCard}">
+                        <StackPanel>
+                            <Border Background="{StaticResource PrimaryGradient}" 
+                                   Width="60" Height="60" CornerRadius="30" 
+                                   HorizontalAlignment="Center" Margin="0,0,0,20">
+                                <TextBlock Text="🆕" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <TextBlock Text="ĐƠN HÀNG MỚI" FontSize="12" Foreground="#64748B" 
+                                      HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="txtNewOrdersCount" Text="3" FontSize="32" FontWeight="ExtraBold" 
+                                      Foreground="#1e293b" HorizontalAlignment="Center" Margin="0,8"/>
+                            <TextBlock Text="Chờ xác nhận" FontSize="13" Foreground="#64748B" 
+                                      HorizontalAlignment="Center" Opacity="0.8"/>
+
+                            <Button Content="XEM NGAY" Style="{StaticResource ActionButton}" 
+                                   Margin="0,15,0,0" FontSize="12" Click="ViewAllOrders_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Sản phẩm -->
+                    <Border Style="{StaticResource StatsCard}">
+                        <StackPanel>
+                            <Border Background="{StaticResource SecondaryGradient}" 
+                                   Width="60" Height="60" CornerRadius="30" 
+                                   HorizontalAlignment="Center" Margin="0,0,0,20">
+                                <TextBlock Text="📦" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <TextBlock Text="SẢN PHẨM" FontSize="12" Foreground="#64748B" 
+                                      HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="txtProductsCount" Text="15" FontSize="32" FontWeight="ExtraBold" 
+                                      Foreground="#1e293b" HorizontalAlignment="Center" Margin="0,8"/>
+                            <TextBlock Text="Đang kinh doanh" FontSize="13" Foreground="#64748B" 
+                                      HorizontalAlignment="Center" Opacity="0.8"/>
+
+                            <Button Content="QUẢN LÝ" Style="{StaticResource ActionButton}" 
+                                   Background="{StaticResource SecondaryGradient}" Margin="0,15,0,0" FontSize="12"
+                                   Click="AddProduct_Click"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Đánh giá -->
+                    <Border Style="{StaticResource StatsCard}">
+                        <StackPanel>
+                            <Border Background="{StaticResource WarningGradient}" 
+                                   Width="60" Height="60" CornerRadius="30" 
+                                   HorizontalAlignment="Center" Margin="0,0,0,20">
+                                <TextBlock Text="⭐" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <TextBlock Text="ĐÁNH GIÁ" FontSize="12" Foreground="#64748B" 
+                                      HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8">
+                                <TextBlock x:Name="txtRating" Text="4.7" FontSize="32" FontWeight="ExtraBold" 
+                                          Foreground="#1e293b"/>
+                                <TextBlock Text="/5.0" FontSize="16" Foreground="#64748B" 
+                                          VerticalAlignment="Bottom" Margin="4,0,0,6"/>
+                            </StackPanel>
+                            <TextBlock x:Name="txtTotalReviews" Text="128 đánh giá" FontSize="13" 
+                                      Foreground="#64748B" HorizontalAlignment="Center" Opacity="0.8"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Doanh thu -->
+                    <Border Style="{StaticResource StatsCard}">
+                        <StackPanel>
+                            <Border Background="{StaticResource DangerGradient}" 
+                                   Width="60" Height="60" CornerRadius="30" 
+                                   HorizontalAlignment="Center" Margin="0,0,0,20">
+                                <TextBlock Text="💰" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+
+                            <TextBlock Text="DOANH THU" FontSize="12" Foreground="#64748B" 
+                                      HorizontalAlignment="Center" FontWeight="SemiBold"/>
+                            <TextBlock x:Name="txtRevenue" Text="25.2M" FontSize="32" FontWeight="ExtraBold" 
+                                      Foreground="#1e293b" HorizontalAlignment="Center" Margin="0,8"/>
+                            <TextBlock x:Name="txtRevenueMonth" Text="Tháng 12/2024" FontSize="13" 
+                                      Foreground="#64748B" HorizontalAlignment="Center" Opacity="0.8"/>
+
+                            <Border Background="#f1f5f9" Height="8" CornerRadius="4" Margin="0,15,0,0" Width="200">
+                                <Border x:Name="pbRevenue" Background="{StaticResource DangerGradient}" 
+           Width="150" Height="8" CornerRadius="4"/>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- 🎯 Enhanced Actions & Orders Section -->
+                <Grid Grid.Row="1" Margin="0,0,0,25">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="3*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Enhanced Quick Actions -->
+                    <Border Grid.Column="0" Style="{StaticResource StatsCard}" Margin="0,0,15,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                <Border Background="{StaticResource PrimaryGradient}" 
+                                       Width="40" Height="40" CornerRadius="20" Margin="0,0,12,0">
+                                    <TextBlock Text="🚀" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="THAO TÁC NHANH" FontWeight="Bold" FontSize="16" 
+                                          Foreground="#1e293b" VerticalAlignment="Center"/>
+                            </StackPanel>
+
+                            <Button Content="➕ Thêm sản phẩm mới" Style="{StaticResource ActionButton}" 
+                                   Margin="0,8" Click="AddProduct_Click"/>
+
+                            <Button Content="📋 Quản lý đơn hàng" Style="{StaticResource ActionButton}" 
+                                   Background="{StaticResource SecondaryGradient}" Margin="0,8"
+                                   Click="ViewAllOrders_Click"/>
+
+                            <Button Content="📊 Tạo báo cáo" Style="{StaticResource ActionButton}" 
+                                   Background="{StaticResource WarningGradient}" Margin="0,8"
+                                   Click="GenerateReport_Click"/>
+
+                            <Button Content="🎯 Quản lý QR Code" Style="{StaticResource ActionButton}" 
+                                   Background="{StaticResource DangerGradient}" Margin="0,8"
+                                   Click="ManageQR_Click"/>
+
+                            <Button Content="⚙️ Cài đặt nông trại" Style="{StaticResource ActionButton}" 
+                                   Background="#334155" Margin="0,8"
+                                   Click="Settings_Click"/>
+
+                            <!-- Enhanced Widgets -->
+                            <Border Background="{StaticResource LightPrimaryBrush}" CornerRadius="15" Padding="15" Margin="0,20,0,10">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="📈" FontSize="16" Margin="0,0,8,0"/>
+                                        <TextBlock Text="TÓM TẮT ĐƠN HÀNG" FontSize="13" 
+                                                  Foreground="#475569" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="txtOrdersSummary" Text="3 chờ xử lý • 2 đang giao" 
+                                              FontSize="14" FontWeight="SemiBold" Foreground="#1e293b"/>
+                                    <Button Content="Xem chi tiết →" Background="Transparent" 
+                                           BorderThickness="0" Foreground="#6366f1" FontSize="12"
+                                           HorizontalAlignment="Right" Cursor="Hand" Margin="0,5,0,0"
+                                           Click="ViewAllOrders_Click"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Background="{StaticResource LightSuccessBrush}" CornerRadius="15" Padding="15">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="🌤️" FontSize="16" Margin="0,0,8,0"/>
+                                        <TextBlock Text="THỜI TIẾT HÔM NAY" FontSize="13" 
+                                                  Foreground="#475569" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="txtWeatherTemp" Text="Nắng nhẹ, 25°C" FontSize="14" 
+                                              FontWeight="SemiBold" Foreground="#1e293b"/>
+                                    <TextBlock x:Name="txtWeatherDesc" Text="Thời tiết lý tưởng cho thu hoạch" 
+                                              FontSize="12" Foreground="#22c55e" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Enhanced Recent Orders -->
+                    <Border Grid.Column="1" Style="{StaticResource StatsCard}" Margin="15,0,0,0">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                                <Border Background="{StaticResource SecondaryGradient}" 
+                                       Width="40" Height="40" CornerRadius="20" Margin="0,0,12,0">
+                                    <TextBlock Text="📋" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="ĐƠN HÀNG GẦN ĐÂY" FontWeight="Bold" 
+                                              FontSize="16" Foreground="#1e293b"/>
+                                    <TextBlock x:Name="txtPendingOrders" Text="3 đơn chờ xử lý" FontSize="12" 
+                                              Foreground="#ef4444"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Enhanced Orders List -->
+                            <ListView x:Name="lvRecentOrders" BorderThickness="0" Background="Transparent"
+                                     ScrollViewer.VerticalScrollBarVisibility="Auto" MaxHeight="300">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource LightCardBrush}" CornerRadius="12" 
+                                               Padding="15" Margin="0,5">
+                                            <Border.Effect>
+                                                <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.05"/>
+                                            </Border.Effect>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Text="{Binding ProductName}" FontWeight="SemiBold" 
+                                                              FontSize="14" Foreground="#1e293b"/>
+                                                    <TextBlock Text="{Binding CustomerInfo}" FontSize="12" 
+                                                              Foreground="#64748b" Margin="0,2,0,0"/>
+                                                    <TextBlock Text="{Binding OrderDate}" FontSize="11" 
+                                                              Foreground="#94a3b8" Margin="0,2,0,0"/>
+                                                </StackPanel>
+
+                                                <Border Grid.Column="1" Background="{StaticResource PrimaryGradient}" 
+                                                       CornerRadius="8" Padding="8,4" Margin="10,0">
+                                                    <TextBlock Text="{Binding Quantity}" FontWeight="Bold" 
+                                                              Foreground="White" FontSize="12"/>
+                                                </Border>
+
+                                                <Button Grid.Column="2" Content="Xử lý" 
+                                                       Style="{StaticResource OrderButton}"
+                                                       Click="ProcessOrder_Click"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+                            </ListView>
+
+                            <Button Content="XEM TẤT CẢ ĐƠN HÀNG" Style="{StaticResource ActionButton}" 
+                                   Margin="0,15,0,0" Click="ViewAllOrders_Click"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- 📊 Enhanced Charts & Analytics -->
+                <Border Grid.Row="2" Style="{StaticResource StatsCard}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+                            <Border Background="{StaticResource WarningGradient}" 
+                                   Width="40" Height="40" CornerRadius="20" Margin="0,0,12,0">
+                                <TextBlock Text="📈" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="THỐNG KÊ HOẠT ĐỘNG" FontWeight="Bold" 
+                                      FontSize="16" Foreground="#1e293b" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Enhanced Sales Chart -->
+                            <Border Grid.Column="0" Background="{StaticResource VeryLightPrimaryBrush}" 
+                                   CornerRadius="16" Padding="20" Margin="0,0,10,0">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                        <TextBlock Text="💰" FontSize="16" Margin="0,0,8,0"/>
+                                        <TextBlock Text="DOANH THU 7 NGÀY QUA" FontSize="14" 
+                                                  Foreground="#475569" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <Border Background="White" Height="140" CornerRadius="12">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="15" ShadowDepth="3" Opacity="0.1"/>
+                                        </Border.Effect>
+                                        <TextBlock Text="📊 Biểu đồ doanh thu sẽ hiển thị tại đây" 
+                                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                  Foreground="#94a3b8" FontSize="13" TextAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                                        <Border Background="#22c55e" Width="12" Height="4" CornerRadius="2" Margin="0,0,5,0"/>
+                                        <TextBlock Text="Doanh thu thực tế" FontSize="11" Foreground="#64748b" Margin="0,0,15,0"/>
+                                        <Border Background="#e2e8f0" Width="12" Height="4" CornerRadius="2" Margin="0,0,5,0"/>
+                                        <TextBlock Text="Dự kiến" FontSize="11" Foreground="#64748b"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Enhanced Top Products -->
+                            <Border Grid.Column="1" Background="{StaticResource VeryLightSuccessBrush}" 
+                                   CornerRadius="16" Padding="20" Margin="10,0,0,0">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                                        <TextBlock Text="🏆" FontSize="16" Margin="0,0,8,0"/>
+                                        <TextBlock Text="SẢN PHẨM BÁN CHẠY" FontSize="14" 
+                                                  Foreground="#475569" FontWeight="SemiBold"/>
+                                    </StackPanel>
+
+                                    <ListView x:Name="lvTopProducts" BorderThickness="0" Background="Transparent"
+                                             ScrollViewer.VerticalScrollBarVisibility="Auto" MaxHeight="140"
+                                             ItemTemplate="{StaticResource TopProductTemplate}">
+                                        <!-- Sample data will be populated in code-behind -->
+                                    </ListView>
+
+                                    <Button Content="XEM TOÀN BỘ SẢN PHẨM" Style="{StaticResource ActionButton}" 
+                                           Margin="0,15,0,0" FontSize="12" Click="AddProduct_Click"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</Page>
